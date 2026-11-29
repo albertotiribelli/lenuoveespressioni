@@ -80,8 +80,12 @@ export default function AttoreLayout({ person, roleLabel, history }: AttoreLayou
             {roleLabel}
           </p>
           <h1 className="mb-4 font-serif text-4xl text-[var(--text)]">{person.name}</h1>
-          {person.bio && (
+          {person.bio ? (
             <p className="leading-relaxed text-[var(--text-muted)]">{person.bio}</p>
+          ) : (
+            <p className="leading-relaxed text-[var(--text-muted)] opacity-60">
+              La biografia di {person.name} non è ancora disponibile.
+            </p>
           )}
         </div>
       </div>

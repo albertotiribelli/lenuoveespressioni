@@ -13,7 +13,7 @@ export default async function EditPlay({ params }: { params: Promise<{ id: strin
 
   const { data: play } = await supabase
     .from('plays')
-    .select('id, title, short_desc, description, poster_url, trailer_url, youtube_url, productions(id, season_year, dates(id))')
+    .select('id, title, type, short_desc, description, poster_url, trailer_url, youtube_url, productions(id, season_year, dates(id))')
     .eq('id', id)
     .maybeSingle()
   if (!play) notFound()

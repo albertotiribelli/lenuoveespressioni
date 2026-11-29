@@ -1,4 +1,5 @@
 import { getUpcomingDates } from '@/lib/getUpcomingDates'
+import { classifyDate } from '@/lib/classifyDate'
 import PlayCard from '@/components/play/PlayCard'
 import type { UpcomingDate } from '@/types'
 
@@ -21,9 +22,9 @@ export default async function UpcomingDatesSection() {
   const today = new Date().toISOString().slice(0, 10)
   const nearCutoff = addDays(60)
 
-  const past = dates.filter((d) => d.date < today)
-  const near = dates.filter((d) => d.date >= today && d.date <= nearCutoff)
-  const far = dates.filter((d) => d.date > nearCutoff)
+  const past = dates.filter((d) => classifyDate(d.date, today, nearCutoff) === 'past')
+  const near = dates.filter((d) => classifyDate(d.date, today, nearCutoff) === 'near')
+  const far = dates.filter((d) => classifyDate(d.date, today, nearCutoff) === 'far')
 
   const hasAny = dates.length > 0
 

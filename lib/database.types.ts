@@ -196,6 +196,7 @@ export type Database = {
           slug: string
           title: string
           trailer_url: string | null
+          type: string
           youtube_url: string | null
         }
         Insert: {
@@ -207,6 +208,7 @@ export type Database = {
           slug: string
           title: string
           trailer_url?: string | null
+          type?: string
           youtube_url?: string | null
         }
         Update: {
@@ -218,6 +220,7 @@ export type Database = {
           slug?: string
           title?: string
           trailer_url?: string | null
+          type?: string
           youtube_url?: string | null
         }
         Relationships: []

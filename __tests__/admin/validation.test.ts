@@ -75,7 +75,7 @@ describe('parsePlayInput', () => {
   it('trims, requires the title and turns empty optionals into null', () => {
     expect(parsePlayInput(form(valid))).toEqual({
       ok: true,
-      data: { title: 'Hercules', short_desc: null, description: null, poster_url: null, trailer_url: null, youtube_url: null },
+      data: { title: 'Hercules', type: 'play', short_desc: null, description: null, poster_url: null, trailer_url: null, youtube_url: null },
     })
     expect(parsePlayInput(form({}))).toMatchObject({ ok: false, errors: { title: expect.any(String) } })
   })

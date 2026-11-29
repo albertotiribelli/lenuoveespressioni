@@ -1,7 +1,13 @@
 import { supabase } from './supabase'
 
 export async function getPlaySlugs() {
-  const { data, error } = await supabase.from('plays').select('slug')
+  const { data, error } = await supabase.from('plays').select('slug').eq('type', 'play')
+  if (error) throw error
+  return data
+}
+
+export async function getCollaborationSlugs() {
+  const { data, error } = await supabase.from('plays').select('slug').eq('type', 'collaboration')
   if (error) throw error
   return data
 }
@@ -20,6 +26,18 @@ export async function getPlays() {
   const { data, error } = await supabase
     .from('plays')
     .select('id, slug, title, short_desc, poster_url, trailer_url, youtube_url')
+    .eq('type', 'play')
+    .order('title', { ascending: true })
+
+  if (error) throw error
+  return data
+}
+
+export async function getCollaborations() {
+  const { data, error } = await supabase
+    .from('plays')
+    .select('id, slug, title, short_desc, poster_url, trailer_url, youtube_url')
+    .eq('type', 'collaboration')
     .order('title', { ascending: true })
 
   if (error) throw error
