@@ -8,6 +8,7 @@ import FormShell from './FormShell'
 export interface PlayFormValues {
   id: string
   title: string
+  type: string
   short_desc: string | null
   description: string | null
   poster_url: string | null
@@ -17,6 +18,11 @@ export interface PlayFormValues {
 
 const INITIAL: ActionState = { ok: false }
 
+const TYPE_OPTIONS = [
+  { value: 'play', label: 'Spettacolo' },
+  { value: 'collaboration', label: 'Collaborazione / Altro' },
+]
+
 // Without `play` the form creates a new row (the slug is generated server-side).
 export default function PlayForm({ play }: { play?: PlayFormValues }) {
   const [state, formAction, pending] = useActionState(play ? updatePlay.bind(null, play.id) : createPlay, INITIAL)
@@ -25,6 +31,7 @@ export default function PlayForm({ play }: { play?: PlayFormValues }) {
   return (
     <FormShell action={formAction} pending={pending} state={state}>
       <Field name="title" label="Titolo" defaultValue={play?.title} required error={err.title} />
+      <Field name="type" label="Tipo" options={TYPE_OPTIONS} defaultValue={play?.type ?? 'play'} required error={err.type} />
       <Field name="short_desc" label="Descrizione breve" defaultValue={play?.short_desc} multiline error={err.short_desc} />
       <Field name="description" label="Descrizione" defaultValue={play?.description} multiline error={err.description} />
       <Field name="poster_url" label="URL locandina" type="url" defaultValue={play?.poster_url} error={err.poster_url} />

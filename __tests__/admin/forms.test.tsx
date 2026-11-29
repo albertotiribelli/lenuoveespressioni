@@ -105,6 +105,7 @@ describe('PlayForm', () => {
   const play = {
     id: 'pl1',
     title: 'Hercules',
+    type: 'play',
     short_desc: 'Breve',
     description: 'Lunga',
     poster_url: 'https://img.test/p.jpg',

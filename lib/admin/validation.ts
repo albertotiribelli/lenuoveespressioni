@@ -22,8 +22,12 @@ export interface DateInput {
   gphotos_url: string | null
 }
 
+export const PLAY_TYPES = ['play', 'collaboration'] as const
+export type PlayType = (typeof PLAY_TYPES)[number]
+
 export interface PlayInput {
   title: string
+  type: PlayType
   short_desc: string | null
   description: string | null
   poster_url: string | null
@@ -137,6 +141,8 @@ export function parseDateInput(form: FormData): ParseResult<DateInput> {
 export function parsePlayInput(form: FormData): ParseResult<PlayInput> {
   const errors: FieldErrors = {}
   const title = required(form, 'title', errors, 'Il titolo')
+  const rawType = text(form, 'type') as PlayType
+  const type: PlayType = PLAY_TYPES.includes(rawType) ? rawType : 'play'
   const poster_url = optionalUrl(form, 'poster_url', errors)
   const trailer_url = optionalUrl(form, 'trailer_url', errors)
   const youtube_url = optionalUrl(form, 'youtube_url', errors)
@@ -146,6 +152,7 @@ export function parsePlayInput(form: FormData): ParseResult<PlayInput> {
     ok: true,
     data: {
       title,
+      type,
       short_desc: text(form, 'short_desc') || null,
       description: text(form, 'description') || null,
       poster_url,
