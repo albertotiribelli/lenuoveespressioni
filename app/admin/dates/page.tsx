@@ -40,7 +40,12 @@ export default async function AdminDates() {
 
   return (
     <section className="flex flex-col gap-6">
-      <h1 className="font-serif text-2xl">Date</h1>
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="font-serif text-2xl">Date</h1>
+        <Link href="/admin/dates/new" className="flex min-h-11 items-center rounded-sm border border-[var(--accent)] px-4 text-[var(--accent)]">
+          + Nuova
+        </Link>
+      </div>
       <div className="flex flex-col gap-2">
         <h2 className="font-bold">Prossime</h2>
         {renderList(upcoming, true)}
